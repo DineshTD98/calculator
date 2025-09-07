@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+        button{
+            font-size: larger;
+            width: 100px;
+        }
+    
+    </style>
+</head>
+<body>
+    <section>
+       <div class="calculator d-flex flex-column justify-content-center align-items-center gap-3 m-3 ">
+                <input type="text" id="display" class="w-25">
+                <div>
+                 <button type="button" onclick="myansw('1')">1</button> 
+                 <button type="button"  onclick="myansw('2')">2</button>   
+                 <button type="button" onclick="myansw('3')">3</button>   
+                 <button type="button" onclick="myansw('+')">+</button>     
+                 </div> 
+                <div class="">
+                    <button  type="button" onclick="myansw('4')">4</button>
+                    <button type="button" onclick="myansw('5')">5</button>
+                    <button type="button" onclick="myansw('6')">6</button>
+                    <button type="button" onclick="myansw('-')">-</button>
+                </div>
+                <div class="">
+                     <button type="button" onclick="myansw('7')">7</button>
+                    <button type="button" onclick="myansw('8')">8</button>
+                    <button type="button" onclick="myansw('9')">9</button>
+                    <button type="button" onclick="myansw('/')">/</button>
+                </div>
+                <div class="">
+                    <button type="button" onclick="myansw('+/-')">+/-</button>
+                    <button type="button" onclick="myansw('0')">0</button>
+                    <button type="button" onclick="clearsection()">c</button>
+                    <button type="button" onclick="calculate('=')">=</button>
+                </div>
+                
+         </div>
+        </div>
+        <script>
+           function myansw(value){
+            document.getElementById('display').value += value;
+           }
+           function clearsection(){
+            document.getElementById('display').value='';
+           }
+           function calculate(){
+            let expression = document.getElementById('display').value;
+           
+            try {
+                document.getElementById('display').value = eval(expression);
+            }
+            catch
+            {
+                document.getElementById('display').value='error';
+            }
+           
+        }
+
+        </script>
+    </section>
+</body>
+</html>
